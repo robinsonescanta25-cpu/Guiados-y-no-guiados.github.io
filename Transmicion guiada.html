@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Medio de Transmicion guiada</title>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Estilos CSS internos -->
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+          .space-background {
+            background-image: url('guiadoIMA.gif'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+
+            /* AGREGADO PARA HACERLA MÁS CLARA Y REALISTA */
+            filter: brightness(1.3) contrast(1.1);
+         }
+
+        .contenido {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.4);
+            max-width: 850px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #00e6e6;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        }
+
+        .texto-visible {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        button {
+            background-color: #00bcd4;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0097a7;
+        }
+
+        #indicadorLectura {
+            margin-top: 10px;
+            color: cyan;
+            display: none;
+        }
+
+        .boton-regresar img {
+            margin-top: 25px;
+            height: 50px;
+            width: 50px;
+            filter: drop-shadow(0 0 5px cyan);
+        }
+
+        @media (max-width: 600px) {
+            .contenido {
+                padding: 20px;
+                font-size: 16px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+        .fondo-general {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('guiadoIMA.gif'); /* tu imagen de fondo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(1.3) contrast(1.1); /* tu efecto */
+    z-index: -1;  /* MUY IMPORTANTE: lo envía detrás de todo */
+}
+    </style>
+</head>
+<body>
+    <div class="fondo-general"></div>
+    <div class="contenido">
+        <h2>Medio de transmisión guiada </h2>
+
+        <img src="I12.jpg" alt="Cables">
+
+        <button onclick="leerTexto()" id="botonLectura"><i class="fas fa-volume-up"></i> Escuchar lectura</button>
+        <div id="indicadorLectura">🔊 Leyendo...</div>
+
+        <div class="texto-visible" id="textoContenido">
+            Los medios de transmisión guiados, también conocidos como alámbricos, son sistemas de comunicación que utilizan un medio físico sólido, 
+            como un cable, para guiar las señales desde un punto a otro. Los principales tipos son el cable de par trenzado, el cable coaxial y la fibra óptica, cada uno con características y usos específicos. 
+            Tipos de medios guiados
+            Cable de par trenzado:
+            Consiste en dos alambres de cobre aislados y entrelazados para reducir la interferencia.
+            El tipo más común es el cable de par trenzado no blindado (UTP), que se usa para conectar ordenadores a routers.
+            Requiere conectores como el RJ-45 para establecer la conexión.
+            Cable coaxial:
+            Tiene un conductor central (un alambre de cobre) rodeado por un material aislante, que a su vez está envuelto en una malla conductora.
+            Se utiliza comúnmente para la televisión por cable y algunas conexiones Ethernet.
+            Fibra óptica:
+            Utiliza filamentos de cristal o plástico para transmitir datos mediante pulsos de luz.
+            Ofrece altas velocidades y grandes distancias de transmisión sin necesidad de repetidores, siendo el medio más novedoso y moderno.
+            Se encuentra en aplicaciones como la telefonía y la televisión por cable. 
+            Características generales
+            Canal físico: Las señales viajan por un camino físico, a diferencia de los medios no guiados que utilizan el aire o el vacío.
+            Ancho de banda: Ofrecen anchos de banda considerables, que varían según el tipo de cable.
+            Alcance: La distancia de la transmisión está limitada por la longitud del cable, pero puede ser amplificada.
+            Interferencias: Son más inmunes a las interferencias electromagnéticas en comparación con los medios no guiados, aunque están sujetos a otros factores. 
+        </div>
+        <a href="https://youtu.be/E2FkzIwn6ms" target="_blank">Ver video de transmisión guiado</a>
+        <div class="boton-regresar">
+            <a href="index.html" title="Volver al menú">
+                <img src="regreso.gif" alt="Botón Regresar">
+                <li><a href="guiada ventajas y desventajas.html"> Ventajas y Desventajas</a></li>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+        let leyendo = false;
+        let voz;
+
+        function leerTexto() {
+            const texto = document.getElementById("textoContenido").innerText;
+            const boton = document.getElementById("botonLectura");
+            const indicador = document.getElementById("indicadorLectura");
+
+            if (!leyendo) {
+                voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-ES';
+
+                voz.onstart = () => {
+                    indicador.style.display = "block";
+                };
+
+                voz.onend = () => {
+                    leyendo = false;
+                    boton.textContent = "Escuchar lectura";
+                    indicador.style.display = "none";
+                };
+
+                speechSynthesis.speak(voz);
+                leyendo = true;
+                boton.textContent = "Detener lectura";
+            } else {
+                speechSynthesis.cancel();
+                leyendo = false;
+                boton.textContent = "Escuchar lectura";
+                indicador.style.display = "none";
+            }
+        }
+
+        // Efecto de máquina de escribir
+        window.onload = function() {
+            const texto = document.getElementById("textoContenido");
+            const original = texto.innerHTML;
+            texto.innerHTML = "";
+            let i = 0;
+            const escribir = () => {
+                if (i < original.length) {
+                    texto.innerHTML += original.charAt(i);
+                    i++;
+                    setTimeout(escribir, 8);
+                }
+            };
+            escribir();
+        }
+        
+    </script>
+</body>
+</html>

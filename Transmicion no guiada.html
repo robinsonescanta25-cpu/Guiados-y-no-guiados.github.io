@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Medio de Transmicion no guiada</title>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Archivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="fondo-general"></div>
+    <div class="contenido">
+        <h2>Medio de transmisión no guiada </h2>
+
+        <img src="descarga.webp" alt="Cables">
+
+        <button onclick="leerTexto()" id="botonLectura"><i class="fas fa-volume-up"></i> Escuchar lectura</button>
+        <div id="indicadorLectura">🔊 Leyendo...</div>
+
+        <div class="texto-visible" id="textoContenido">
+            Los medios de transmisión no guiados, también conocidos como inalámbricos, transmiten datos a través del espacio libre
+             (aire o vacío) usando ondas electromagnéticas, en lugar de cables físicos. Incluyen tecnologías como las ondas de radio, 
+             microondas, infrarrojos y láser, y son utilizados en aplicaciones como la radio, la televisión, el Wi-Fi, el Bluetooth y 
+             la comunicación por satélite. La principal ventaja es la movilidad, mientras que las desventajas incluyen la vulnerabilidad 
+             a interferencias y una cobertura limitada. 
+            Tipos de medios no guiados
+            Ondas de radio: Son omnidireccionales, capaces de atravesar edificios y cubrir grandes distancias, como en la radio o la televisión.
+             Microondas: Viajan en línea recta y requieren una línea de visión directa entre el transmisor y el receptor. Se usan en comunicaciones 
+             terrestres y satelitales.
+            Infrarrojos: Son direccionales y no pueden atravesar objetos sólidos, lo que los hace adecuados para comunicaciones de corto alcance 
+            y sin obstáculos, como en un mando a distancia de TV.
+            Láser: Utilizan haces de luz para la transmisión unidireccional, con aplicaciones para la comunicación entre edificios cercanos. 
+        </div>
+        <a href="https://youtu.be/6V7IyX4b8kY" target="_blank">Ver video de transmisión no guiados</a>
+        <div class="boton-regresar">
+            <a href="index.html" title="Volver al menú">
+                <img src="regreso.gif" alt="Botón Regresar">
+                <li><a href="No guiados ventajas y desventajas.html"> Ventajas y Desventajas</a></li>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+        let leyendo = false;
+        let voz;
+
+        function leerTexto() {
+            const texto = document.getElementById("textoContenido").innerText;
+            const boton = document.getElementById("botonLectura");
+            const indicador = document.getElementById("indicadorLectura");
+
+            if (!leyendo) {
+                voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-ES';
+
+                voz.onstart = () => {
+                    indicador.style.display = "block";
+                };
+
+                voz.onend = () => {
+                    leyendo = false;
+                    boton.textContent = "Escuchar lectura";
+                    indicador.style.display = "none";
+                };
+
+                speechSynthesis.speak(voz);
+                leyendo = true;
+                boton.textContent = "Detener lectura";
+            } else {
+                speechSynthesis.cancel();
+                leyendo = false;
+                boton.textContent = "Escuchar lectura";
+                indicador.style.display = "none";
+            }
+        }
+
+        // Efecto de máquina de escribir
+        window.onload = function() {
+            const texto = document.getElementById("textoContenido");
+            const original = texto.innerHTML;
+            texto.innerHTML = "";
+            let i = 0;
+            const escribir = () => {
+                if (i < original.length) {
+                    texto.innerHTML += original.charAt(i);
+                    i++;
+                    setTimeout(escribir, 8);
+                }
+            };
+            escribir();
+        }
+        
+    </script>
+</body>
+</html>
